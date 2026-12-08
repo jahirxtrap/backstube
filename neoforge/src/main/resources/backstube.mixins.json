@@ -9,7 +9,6 @@
     "ResourceManagerRegistryLoadTaskMixin"
   ],
   "client": [
-    "ItemModelsMixin",
     "LevelEventHandlerMixin"
   ],
   "injectors": {

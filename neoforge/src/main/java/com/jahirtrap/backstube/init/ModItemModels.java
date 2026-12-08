@@ -1,21 +1,18 @@
 package com.jahirtrap.backstube.init;
 
 import com.jahirtrap.backstube.itemmodel.BackstubeMusicDiscItemModel;
-import com.mojang.serialization.MapCodec;
-import net.minecraft.client.renderer.item.ItemModel;
-import net.minecraft.resources.Identifier;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+import static com.jahirtrap.backstube.BackstubeMod.MODID;
 
+@EventBusSubscriber(modid = MODID, value = Dist.CLIENT)
 public class ModItemModels {
-    public static final Map<Identifier, MapCodec<? extends ItemModel.Unbaked>> TYPES = new LinkedHashMap<>();
-
-    public static final MapCodec<BackstubeMusicDiscItemModel.Unbaked> MUSIC_DISC =
-            register(BackstubeMusicDiscItemModel.TYPE_ID, BackstubeMusicDiscItemModel.Unbaked.MAP_CODEC);
-
-    private static <T extends MapCodec<? extends ItemModel.Unbaked>> T register(Identifier id, T codec) {
-        TYPES.put(id, codec);
-        return codec;
+    @SubscribeEvent
+    public static void register(RegisterEvent event) {
+        event.register(ClientRegistries.ITEM_MODEL_TYPE, BackstubeMusicDiscItemModel.TYPE_ID, () -> BackstubeMusicDiscItemModel.Unbaked.MAP_CODEC);
     }
 }
